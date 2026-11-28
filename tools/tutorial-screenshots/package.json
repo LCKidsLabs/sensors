@@ -1,0 +1,13 @@
+{
+  "name": "bipes-tutorial-screenshots",
+  "private": true,
+  "description": "Retakes the tutorial screenshots and runs the tutorial panel browser tests (not deployed).",
+  "type": "module",
+  "scripts": {
+    "shots": "node shots.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.64.1"
+  }
+}
