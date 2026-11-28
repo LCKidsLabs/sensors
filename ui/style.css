@@ -97,7 +97,7 @@ h1 {
 
 .top-menu > .logo:before  {
   content:"";
-  display:inline-block;
+  display: none;
   width: 2rem;
   height: 2rem;
   background-size: cover;

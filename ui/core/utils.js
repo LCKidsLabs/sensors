@@ -297,7 +297,7 @@ class Tool {
     let filename = ''
 
     if (ext == '') {
-      return desc ? `${desc [1].slice()}${ext}` : 'My BIPES Project';
+      return desc ? `${desc [1].slice()}${ext}` : 'My Arrow Sensors Project';
     } else {
       if (desc == null) {
         desc = [];

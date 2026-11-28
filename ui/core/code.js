@@ -808,7 +808,7 @@ def bipesInstall(url, lib):
 `;
  
     installCmd = installCmd + "lib = '" + lib + ".py'" + '\r';
-    installCmd = installCmd + "bipesInstall('http://bipes.net.br/beta2/ui/pylibs/' + lib, lib)";
+    installCmd = installCmd + "bipesInstall('https://sensors.arrowcircuits.com/ui/pylibs/' + lib, lib)";
 	    
 
      Tool.runPython(installCmd);

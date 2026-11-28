@@ -274,7 +274,7 @@ async function xhrGET (filename, responsetype, onsuccess, onfail) {
         }
         onsuccess(xml_);
 	    } else
-	      alert(`Could not find ${filename} locally, please run at a server or use the live version at bipes.net.br/beta2/ui.`);
+	      alert(`Could not find ${filename} locally, please run Arrow Sensors from a web server.`);
 
 
   }
@@ -563,7 +563,7 @@ workspace.prototype.downloadXML_ = function (xmlText, rawXml) {
     let project_description_chunk = rawXml.match (regex_) [0];
     project_name = project_description_chunk.match (/<field name="TEXT">(.*?)<\/field>/)[1].slice();
   } else {
-    project_name = "My BIPES Project";
+    project_name = "My Arrow Sensors Project";
   }
 
   if (project_name == '') {

@@ -1,8 +1,8 @@
 {
     "dir": "ltr",
     "lang": "en",
-    "name": "BIPES",
-    "short_name": "BIPES",
+    "name": "Arrow Sensors",
+    "short_name": "Arrow Sensors",
     "scope": "./",
     "display": "standalone",
     "start_url": "./",

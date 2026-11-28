@@ -111,10 +111,10 @@ window.arcTutorialData = {
       id: 'getStarted',
       thumb: 'tutorials/getStarted/thumb.webp',
       name: {
-        en: 'Get started with BIPES',
-        es: 'Primeros pasos con BIPES',
-        fr: 'Bien démarrer avec BIPES',
-        ru: 'Начало работы с BIPES'
+        en: 'Get started with Arrow Sensors',
+        es: 'Primeros pasos con Arrow Sensors',
+        fr: 'Bien démarrer avec Arrow Sensors',
+        ru: 'Начало работы с Arrow Sensors'
       },
       summary: {
         en: 'Blink the LED on a Raspberry Pi Pico W.',
