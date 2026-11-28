@@ -9,7 +9,7 @@ It is served as static files at https://bipes.arrowcircuits.com. The commit that
 - Google Analytics removed from `ui/index.html` and `ui/ports.html`: no visitor tracking.
 - EasyMQTT removed (tab, iframe, settings button, data bridge, `ui/easymqtt_bridge.html`): it depends on a service and a folder this site does not host. The user-program MQTT blocks are untouched.
 - Old App Engine share client removed (`BlocklyStorage.link`, `retrieveXml`, the share button, the shared-programs tab and `ui/shared.html`): the backing service is not available. A `#hash` on load still reaches `Code.importFromShareLink`, which now imports portal share links (see Share links below). Project storage is described under Projects on the portal below.
-- The site root `index.html` redirects to `ui/` with a script that keeps the `#hash` (a `<noscript>` meta refresh is the fallback), so `/#token` share links survive the redirect.
+- The site root `index.html` redirects to `ui/` with a script that keeps the query string and the `#hash` (a `<noscript>` meta refresh is the fallback), so `/#token` share links and `/?tutorial=` links survive the redirect.
 - References to bipes.net.br removed from `ui/core/channel.js`, `ui/core/utils.js` and `ui/manifest.json`; manifest URLs are relative. Credit links in the About text stay.
 - The MicroPython library path in `ui/core/utils.js` (and the matching fetches in `ui/core/code.js`) is now relative (`pylibs/`), so it resolves to `ui/pylibs/` from `ui/index.html` instead of a fixed `/beta2/ui/` path. The language links in the welcome dialog are relative for the same reason.
 - Service worker disabled (`pwa-update` import, `manup.js`, `pwabuilder-sw.js` removed); `manifest.json` is still linked. Without it, deploys are not held back by a cached copy.
@@ -55,3 +55,36 @@ A member can share the open project by link; whoever opens the link gets their o
 - Account panel, above the project list: "Share by link", or once shared, the link (`https://bipes.arrowcircuits.com/ui/#<token>`) with "Copy link" and "Stop sharing". Stopping kills the link; sharing again makes a new one. Calls: `arcPortal.projects.share`, `unshare` (the portal's `POST`/`DELETE /api/portal/projects/{id}/share`).
 - Opening `…/ui/#<token>` (a 22-character token; any other hash is ignored): signed out, the sign-in gate shows first and the token survives sign-in. Once the member's current project has resumed, the editor reads `GET /api/portal/projects/shared/{token}` (signed-in members only, rate limited; name, board, XML and the owner's display name), creates a new project in the member's account from it, opens it and says "Copied … by …", then removes the hash so a reload does not copy again.
 - A link that no longer works says so and removes the hash. The 500-project limit, a project too large, too many requests or a network error show a message, keep the hash (reload to retry) and leave the resumed project open.
+
+## Tutorials (`ui/core/arc-tutorials.js`)
+
+A step-by-step tutorial card over the editor, like the one in Scratch: deck title, one picture per step, a short text, previous/next arrows, "Step N of M", shrink and close buttons, and a picker of all tutorials (thumbnail grid). Plain JS and CSS, no build step.
+
+- Files: `ui/core/arc-tutorials.js` (panel, picker, picture zoom), `ui/core/arc-tutorials.css`, `ui/tutorials/decks.js` (every deck and every string, `window.arcTutorialData`), pictures under `ui/tutorials/<deckId>/`. Changes to BIPES's own files: `ui/index.html` (the stylesheet, the two scripts after `arc-portal.js`, and the "Tutorials" button `#arc_tutorials_button` after the tabs) `web.config` (MIME type for `.webp`), and the site root `index.html`, whose redirect to `ui/` now keeps the query string as well as the `#hash`. The CSS also caps the board list at 15rem between 60em and 100em wide, so the tabs keep their room; below 75em the button shows its icon only.
+- Opening: the Tutorials button opens the picker. `ui/?tutorial=<deckId>` opens that deck at step 1, `ui/?tutorial=all` (or an unknown id) opens the picker. Nothing opens until the sign-in gate lets the editor in (`arcPortal.gate.isReleased()`); the gate's Sign in returns to the full address, so the parameter survives signing in. Then `tutorial` is removed from the address with `history.replaceState`, keeping every other parameter (`lang`) and the `#token` of a share link, so a reload or a language switch resumes where the member was instead of restarting.
+- State: deck, step, shrunk state and the picker's language choice are kept in `sessionStorage` (`arcTutorial`), so a reload keeps the place; closing the card clears it.
+- Language: en, es, fr, ru. The card follows `?lang=` (Russian too, which BIPES itself has no UI for, so with `?lang=ru` the blocks stay English and the Russian steps name them in English), otherwise the editor's language, otherwise English; the picker has a language menu that overrides it for the session. Pictures carry no text to translate and are shared by every language.
+- Accessibility: every control is a button with a name; the picture's alt text describes the step picture; the card's text is `aria-live`; arrow keys step through the deck when focus is in the card; the picker and the enlarged picture are modal dialogs that keep Tab inside and close with Escape. Below 40em the card spans the bottom of the screen.
+- Step actions: `action: 'loadFinished'` shows "Load the finished program" only when `canLoadExamples()` is true (signed-in SiteAdmin or Teacher, the rule of the toolbox example buttons) and the deck has `finished`; it fetches that XML and calls `BlocklyStorage.importProject`, which saves the open project first and creates a new one, so the open project is never overwritten. `action: 'installHcsr04'` runs the toolbox's own `installPyLib` callback with the text "Install HCSR04 library" (library `hcsr04`; over Web Serial it comes from `pylibsBlobs/hcsr04.js`).
+- Decks: `getStarted` (8 steps: board, toolbox, loop, LED blocks, delays, USB connect, run and console, automatic saving) and `trafficLight` (22 steps: parts, breadboard, wiring in three stages, sensor, USB, board and name, connect, library, variable, sensor block, the `clearLights` and `updateLights` functions, main loop, run, try it). The traffic light deck teaches an `if / else if / else` version of `updateLights`; its "Load the finished program" loads the original program unchanged (`ui/tutorials/trafficLight/TrafficLight.bipes.xml`, three separate `if` blocks, two nested loops, and SSD1306 OLED blocks that are switched off). The deck leaves the OLED out: it is not in the parts list or the photos, and its blocks are disabled in the original.
+- Traffic light pictures: the photos and breadboard drawings are resized from https://github.com/LCKidsLabs/Traffic_Light_With_Ultrasound_Sensor_BIPES (MIT, Copyright (c) 2023 LCKIDS LABS; `ui/tutorials/trafficLight/LICENSE.txt`). Every editor picture in both decks is a screenshot of this build.
+- `ui/pylibs/hcsr04.py` is the traffic light repo's copy of the HC-SR04 driver (from rsc1975/micropython-hcsr04; its header says Apache License 2.0), so the plain-file fallback of `installPyLib` finds it too.
+
+### Adding a deck
+
+1. Add an object to `decks` in `ui/tutorials/decks.js`: `id` (letters only; it is the `?tutorial=` value), `thumb`, `name` and `summary` (`{en, es, fr, ru}`), optionally `finished` (path of a `.bipes.xml` file for "Load the finished program"), and `steps`: each `{image, text: {en, es, fr, ru}, alt: {en, es, fr, ru}}`, optionally `action`. Missing languages fall back to English. Name blocks and toolbox groups the way the editor shows them in that language.
+2. Put the pictures in `ui/tutorials/<id>/` as WebP, about 760 to 900 px wide.
+3. Run the browser tests (they also check that every picture exists and every step has text and alt text in all four languages).
+
+### Screenshots and browser tests (`tools/tutorial-screenshots/`, not deployed)
+
+Node and the Chromium that Playwright installs (`%LOCALAPPDATA%\ms-playwright`, shared with the portal's .NET browser tests; otherwise `npx playwright-core install chromium`):
+
+```sh
+cd tools/tutorial-screenshots
+npm install            # playwright-core 1.64.1 only
+node shots.mjs         # rewrites the pictures in ui/tutorials/ and prints their sizes
+node test.mjs          # 15 browser tests; exits non-zero on a failure
+```
+
+Both serve the repo over a local HTTP server and answer the portal calls (`/api/portal/me`, antiforgery, projects, share) from an in-memory fake, so no account is needed. `shots.mjs` builds each step's blocks from XML, rings the control a step talks about, and encodes WebP with the browser's canvas; it reads the traffic light photos from `TL_RES` (default: the sibling clone `../Traffic_Light_With_Ultrasound_Sensor_BIPES/res`). The console picture shows a typed-in MicroPython banner, as no board is attached.
