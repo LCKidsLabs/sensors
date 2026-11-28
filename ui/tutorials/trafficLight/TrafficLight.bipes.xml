@@ -1,0 +1,472 @@
+<xml xmlns="https://bipes.net.br">
+  <workspace>
+    <field name="DEVICE">RPI_Pico_W</field>
+    <field name="TIMESTAMP">1760309015185</field>
+    <freeboard><![CDATA[{"version":1,"allow_edit":true,"plugins":[],"panes":[],"datasources":[],"columns":3}]]></freeboard>
+    <databoard><![CDATA[{"currentWorkspace":"kvflqzky5js84d7x5pe","workspace:kvflqzky5js84d7x5pe":[]}]]></databoard> 
+  </workspace>
+  <variables>
+    <variable id="UYp?u^1.~k+mw:hT/H4]">j</variable>
+    <variable id="7HH).zafY*aMmg!e)gSa">i</variable>
+    <variable id="xdmyDX:-OsIa1?fUdJ}t">distance</variable>
+    <variable id="G9(3-8HE4Fvj*vos{s/U">lastDistance</variable>
+  </variables>
+  <block type="project_metadata" id="4_Z%{r%%(WGvhk%$Wwcy" x="-2613" y="-1963">
+    <value name="project_author">
+      <shadow type="text" id="d*Rae|$p?xm9}NR~*PwS">
+        <field name="TEXT">Chris</field>
+      </shadow>
+    </value>
+    <value name="project_iot_id">
+      <shadow type="math_number" id="i{xRk0yFvXau7c!q(P+a">
+        <field name="NUM">0</field>
+      </shadow>
+    </value>
+    <value name="project_description">
+      <shadow type="text" id="V4+!=q0]uN3v+G3FnFR*">
+        <field name="TEXT">Traffic Light</field>
+      </shadow>
+    </value>
+  </block>
+  <block type="procedures_defnoreturn" id="`=:$dzhHIaF@#g(NGBm5" x="-2037" y="-1962">
+    <field name="NAME">clearLights</field>
+    <comment pinned="false" h="80" w="160">Used to turn all LED lights off</comment>
+    <statement name="STACK">
+      <block type="gpio_set" id="15QrE=e`E2!|h;7?e6:n">
+        <value name="pin">
+          <shadow type="pinout" id="LT/5UREK3Er?M}.x5jup">
+            <field name="DEVICE">RPI_Pico_W</field>
+            <field name="PIN">14</field>
+          </shadow>
+        </value>
+        <value name="value">
+          <shadow type="logic_boolean" id="Jwo%6L6@b@lk_s1EH_7B">
+            <field name="BOOL">FALSE</field>
+          </shadow>
+        </value>
+        <next>
+          <block type="gpio_set" id="~fG`B9^y#U;AF)PP[=ga">
+            <value name="pin">
+              <shadow type="pinout" id=";csUVUVc{30WCLP9}4qx">
+                <field name="DEVICE">RPI_Pico_W</field>
+                <field name="PIN">13</field>
+              </shadow>
+            </value>
+            <value name="value">
+              <shadow type="logic_boolean" id="yBSb.9p4i3R6$R)%D)N`">
+                <field name="BOOL">FALSE</field>
+              </shadow>
+            </value>
+            <next>
+              <block type="gpio_set" id="f1cNOOcRs}tR%Z$3~CHK">
+                <value name="pin">
+                  <shadow type="pinout" id="e[v*Jd=tIht_K/lFTPv[">
+                    <field name="DEVICE">RPI_Pico_W</field>
+                    <field name="PIN">12</field>
+                  </shadow>
+                </value>
+                <value name="value">
+                  <shadow type="logic_boolean" id="p%nYg59FMA$z]O^3-ed0">
+                    <field name="BOOL">FALSE</field>
+                  </shadow>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="hcsr_init" id="]Aqh+/x_ty!k5tSTd1#W" x="-2612" y="-1838">
+    <field name="DHT_PIN_MSG">timeout (us)</field>
+    <value name="echo">
+      <shadow type="pinout" id="Jq;$L@qdv.|=+DsIzP)@">
+        <field name="DEVICE">RPI_Pico_W</field>
+        <field name="PIN">17</field>
+      </shadow>
+    </value>
+    <value name="trigger">
+      <shadow type="pinout" id="rtPL80:8ov7J*~13[Ff~">
+        <field name="DEVICE">RPI_Pico_W</field>
+        <field name="PIN">16</field>
+      </shadow>
+    </value>
+    <value name="timeout">
+      <shadow type="math_number" id="JH|A7/%Df`Y-k0a1:H8v">
+        <field name="NUM">10000</field>
+      </shadow>
+    </value>
+  </block>
+  <block type="procedures_defnoreturn" id="}AzV7|Hc|f6!dCO~ZJ;n" x="-2038" y="-1688">
+    <field name="NAME">updateLights</field>
+    <comment pinned="false" h="80" w="160">Set The Lights Based on HCSR04 Ultrasound Sensor</comment>
+    <statement name="STACK">
+      <block type="controls_if" id="J-sAvQ[*+a+Fu!M3Z$sL">
+        <value name="IF0">
+          <block type="logic_compare" id=".{B4C$;vfzja]KzqbcJD">
+            <field name="OP">LT</field>
+            <value name="A">
+              <block type="variables_get" id=";9h#E]6K8tvO`E((Hhd%">
+                <field name="VAR" id="xdmyDX:-OsIa1?fUdJ}t">distance</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="math_number" id="bPEz753^!Lyd5?5SLJd(">
+                <field name="NUM">50</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="gpio_set" id="2ZeC-pm6jR2a~#]!nFGG">
+            <value name="pin">
+              <shadow type="pinout" id="13h~IYah:z%yN3oO(%9I">
+                <field name="DEVICE">RPI_Pico_W</field>
+                <field name="PIN">14</field>
+              </shadow>
+            </value>
+            <value name="value">
+              <shadow type="logic_boolean" id="E!EY85Q#$B[m~ZWC92-U">
+                <field name="BOOL">TRUE</field>
+              </shadow>
+            </value>
+            <next>
+              <block type="gpio_set" id="Qs{wbs$;}^|#pc3%^b.O">
+                <value name="pin">
+                  <shadow type="pinout" id="iCURCN_$GkFN|***!6^T">
+                    <field name="DEVICE">RPI_Pico_W</field>
+                    <field name="PIN">13</field>
+                  </shadow>
+                </value>
+                <value name="value">
+                  <shadow type="logic_boolean" id="*fe+R3)Ka$[bl+$l,T2f">
+                    <field name="BOOL">FALSE</field>
+                  </shadow>
+                </value>
+                <next>
+                  <block type="gpio_set" id="-+G@Pz}st{$dWdRE-blv">
+                    <value name="pin">
+                      <shadow type="pinout" id="x,z#$~RTg^H=hT|s~qyE">
+                        <field name="DEVICE">RPI_Pico_W</field>
+                        <field name="PIN">12</field>
+                      </shadow>
+                    </value>
+                    <value name="value">
+                      <shadow type="logic_boolean" id="cpgq@:(U9bpW3T1C,shs">
+                        <field name="BOOL">FALSE</field>
+                      </shadow>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+        <next>
+          <block type="controls_if" id=";Cfx4!JO?EB2{k.HUP~o">
+            <value name="IF0">
+              <block type="logic_operation" id="$c7@b28d4c`9zIN$r,fO">
+                <field name="OP">AND</field>
+                <value name="A">
+                  <block type="logic_compare" id="jutsZUhYQ9*1_vgY#JO~">
+                    <field name="OP">GT</field>
+                    <value name="A">
+                      <block type="variables_get" id="i$vcssI5-;Ca:FfN$mA|">
+                        <field name="VAR" id="xdmyDX:-OsIa1?fUdJ}t">distance</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number" id="GN9,Fhf_~dLprvNs_;=J">
+                        <field name="NUM">50</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="logic_compare" id="TR~uF;YSsqj^o[g8oS?P">
+                    <field name="OP">LT</field>
+                    <value name="A">
+                      <block type="variables_get" id="*yEQf3l6p`(nRQJ%,Q(V">
+                        <field name="VAR" id="xdmyDX:-OsIa1?fUdJ}t">distance</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number" id="dKA~*34R85#I,0E9U{BZ">
+                        <field name="NUM">100</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="gpio_set" id=":kekicM(a%/s8pKH4`h^">
+                <value name="pin">
+                  <shadow type="pinout" id="92kOJ]fY26oD/Ac#,rTi">
+                    <field name="DEVICE">RPI_Pico_W</field>
+                    <field name="PIN">14</field>
+                  </shadow>
+                </value>
+                <value name="value">
+                  <shadow type="logic_boolean" id="CV4[QV3=qq4(]q(TZinp">
+                    <field name="BOOL">FALSE</field>
+                  </shadow>
+                </value>
+                <next>
+                  <block type="gpio_set" id="M*J:nM9|L~]3H(c;@e@~">
+                    <value name="pin">
+                      <shadow type="pinout" id="PkXs*E=JQKa];]Kg3G?Y">
+                        <field name="DEVICE">RPI_Pico_W</field>
+                        <field name="PIN">13</field>
+                      </shadow>
+                    </value>
+                    <value name="value">
+                      <shadow type="logic_boolean" id="A;rX5^RG:UR){sa]r#]#">
+                        <field name="BOOL">TRUE</field>
+                      </shadow>
+                    </value>
+                    <next>
+                      <block type="gpio_set" id="jid!WYRRwg3WI)[25R9,">
+                        <value name="pin">
+                          <shadow type="pinout" id="I|WEU(L%Bb{?xT*bq}p.">
+                            <field name="DEVICE">RPI_Pico_W</field>
+                            <field name="PIN">12</field>
+                          </shadow>
+                        </value>
+                        <value name="value">
+                          <shadow type="logic_boolean" id="_Tl{XdYirizi0#z.c3K-">
+                            <field name="BOOL">FALSE</field>
+                          </shadow>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </statement>
+            <next>
+              <block type="controls_if" id="[*bq;m0Hq-e*ZvV}o;:)">
+                <value name="IF0">
+                  <block type="logic_compare" id="071eD@.15@.zPC)^=HJI">
+                    <field name="OP">GT</field>
+                    <value name="A">
+                      <block type="variables_get" id="Ro,+9hlwnJl*%R;XF:G/">
+                        <field name="VAR" id="xdmyDX:-OsIa1?fUdJ}t">distance</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number" id="M7,$d3%yUEC7;,FD}Mxq">
+                        <field name="NUM">100</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="gpio_set" id="Q~,xM.Vozt`D3xS*0l;!">
+                    <value name="pin">
+                      <shadow type="pinout" id="xU..}+k[,KW?C/^7hPED">
+                        <field name="DEVICE">RPI_Pico_W</field>
+                        <field name="PIN">14</field>
+                      </shadow>
+                    </value>
+                    <value name="value">
+                      <shadow type="logic_boolean" id="BT1:qoug5Mx`tDfL_BH,">
+                        <field name="BOOL">FALSE</field>
+                      </shadow>
+                    </value>
+                    <next>
+                      <block type="gpio_set" id="jo-Rdj1L-/J5Q9`#`h0i">
+                        <value name="pin">
+                          <shadow type="pinout" id="Awf1=b/NrxnzHh@smO[v">
+                            <field name="DEVICE">RPI_Pico_W</field>
+                            <field name="PIN">13</field>
+                          </shadow>
+                        </value>
+                        <value name="value">
+                          <shadow type="logic_boolean" id="eh5;oNG))OaowH^x4gl|">
+                            <field name="BOOL">FALSE</field>
+                          </shadow>
+                        </value>
+                        <next>
+                          <block type="gpio_set" id="DA(Ra1m_O$Q7N*utSjZ5">
+                            <value name="pin">
+                              <shadow type="pinout" id=",_!X`oJ~4J%}X)znWc(0">
+                                <field name="DEVICE">RPI_Pico_W</field>
+                                <field name="PIN">12</field>
+                              </shadow>
+                            </value>
+                            <value name="value">
+                              <shadow type="logic_boolean" id="P)p^A)8y,3qRZKi./!qf">
+                                <field name="BOOL">TRUE</field>
+                              </shadow>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="init_oled" id="MU.[@I)PV~@Azbdu-6j:" disabled="true" x="-2613" y="-1638">
+    <value name="i2c">
+      <shadow type="math_number" id="ad(:tMX?TiE8B{j~~;{O">
+        <field name="NUM">0</field>
+      </shadow>
+    </value>
+    <value name="sda">
+      <shadow type="pinout" id="Brji066ZZ~VO[(k1gJ2T">
+        <field name="DEVICE">RPI_Pico_W</field>
+        <field name="PIN">8</field>
+      </shadow>
+    </value>
+    <value name="scl">
+      <shadow type="pinout" id="I`PSPUd}vBkxaDdsY/A0">
+        <field name="DEVICE">RPI_Pico_W</field>
+        <field name="PIN">9</field>
+      </shadow>
+    </value>
+  </block>
+  <block type="controls_for" id="H{v=+YeaYFWy(doeK)nq" x="-2612" y="-1413">
+    <field name="VAR" id="UYp?u^1.~k+mw:hT/H4]">j</field>
+    <value name="FROM">
+      <shadow type="math_number" id="Ql%%E{bxgxp:8wHvjATP">
+        <field name="NUM">1</field>
+      </shadow>
+    </value>
+    <value name="TO">
+      <shadow type="math_number" id="RDqoSs8iG,U#-(Xs+/G~">
+        <field name="NUM">1</field>
+      </shadow>
+    </value>
+    <value name="BY">
+      <shadow type="math_number" id=")Tg5pAZP2BA5]Dc7frwR">
+        <field name="NUM">1</field>
+      </shadow>
+    </value>
+    <statement name="DO">
+      <block type="procedures_callnoreturn" id="qx;O=.Ztoc^dc{5avv^h">
+        <mutation name="clearLights"></mutation>
+        <next>
+          <block type="controls_for" id="cwI5n/(Fy|D#*%{(?|hR">
+            <field name="VAR" id="7HH).zafY*aMmg!e)gSa">i</field>
+            <value name="FROM">
+              <shadow type="math_number" id="%,1q:Q~%^Gvt-lk.?Vlf">
+                <field name="NUM">1</field>
+              </shadow>
+            </value>
+            <value name="TO">
+              <shadow type="math_number" id="6~%H.*gL[iA{h_V5RD@w">
+                <field name="NUM">100</field>
+              </shadow>
+            </value>
+            <value name="BY">
+              <shadow type="math_number" id=")2:gf#^/fQ2Z6(([Sd;?">
+                <field name="NUM">1</field>
+              </shadow>
+            </value>
+            <statement name="DO">
+              <block type="variables_set" id="Mb[_xuES~UG%W$IF4DD0">
+                <field name="VAR" id="xdmyDX:-OsIa1?fUdJ}t">distance</field>
+                <value name="VALUE">
+                  <block type="hcsr_read" id="Q6/=RTEtN9[4%JJu8A,g">
+                    <field name="MSG_READ_DHT_TEMP">Get distance (ultrasound sensor)</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="controls_if" id="+d[44x[Yr%v!fPM8F6@E">
+                    <value name="IF0">
+                      <block type="logic_compare" id="JFs9!c,$YMrb4L)Cl,[S">
+                        <field name="OP">NEQ</field>
+                        <value name="A">
+                          <block type="variables_get" id="O{LdBDIwVo4HYkSGNDNe">
+                            <field name="VAR" id="xdmyDX:-OsIa1?fUdJ}t">distance</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="variables_get" id="[=1c43VcVw`+)0[pm[a*">
+                            <field name="VAR" id="G9(3-8HE4Fvj*vos{s/U">lastDistance</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="clear_oled" id=";.X-j8:}f5O#)jmsP.{r" disabled="true">
+                        <next>
+                          <block type="write_oled" id="o4zuna7ruP%7jIn|zD4," disabled="true">
+                            <value name="x">
+                              <shadow type="math_number" id="B7NP!iL(Hz73%!8(cm4G">
+                                <field name="NUM">50</field>
+                              </shadow>
+                            </value>
+                            <value name="y">
+                              <shadow type="math_number" id="6sR^ltGe!#DdvF63JBTV">
+                                <field name="NUM">50</field>
+                              </shadow>
+                            </value>
+                            <value name="text">
+                              <shadow xmlns="https://bipes.net.br" type="text" id="bt(fIse7=txz$E-)hi-g">
+                                <field name="TEXT">Hello</field>
+                              </shadow>
+                              <block type="text_to_str" id="=T}|Nx[7q_C/zASO=]O4">
+                                <field name="VAR">to str</field>
+                                <value name="var">
+                                  <block type="variables_get" id="ps^W:}[7qDM6?``Sv/Bb">
+                                    <field name="VAR" id="xdmyDX:-OsIa1?fUdJ}t">distance</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="variables_set" id="lbeMD%y$0xd)t1$f]Duv">
+                                <field name="VAR" id="G9(3-8HE4Fvj*vos{s/U">lastDistance</field>
+                                <value name="VALUE">
+                                  <block type="variables_get" id="s:V0Vc%abuOd(gO[Ct6n">
+                                    <field name="VAR" id="xdmyDX:-OsIa1?fUdJ}t">distance</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="delay" id=",R7obR!q9q@W0nap.]w8">
+                        <field name="SCALE">sleep</field>
+                        <value name="TIME">
+                          <shadow type="math_number" id="+2)=VZ$u=Yykz#B5t*mB">
+                            <field name="NUM">0.2</field>
+                          </shadow>
+                        </value>
+                        <next>
+                          <block type="procedures_callnoreturn" id="TO7uK.C)gAmXaRSrro`f">
+                            <mutation name="updateLights"></mutation>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </statement>
+            <next>
+              <block type="clear_oled" id="-lYn]hXl4*G0OO@RC7*K" disabled="true">
+                <next>
+                  <block type="procedures_callnoreturn" id="]+x)st[,Tj#}8;i:SeyH">
+                    <mutation name="clearLights"></mutation>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>

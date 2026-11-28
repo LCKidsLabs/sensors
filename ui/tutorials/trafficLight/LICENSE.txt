@@ -1,0 +1,30 @@
+Traffic light tutorial: pictures and finished program
+
+The photos and breadboard drawings used for this deck (01-finished, 02-parts,
+03-breadboard, 04-wires, 05-pico-leds, 06-sensor, 07-usb, 22-try-it, thumb),
+resized from the res/ folder, and TrafficLight.bipes.xml (copied unchanged)
+come from https://github.com/LCKidsLabs/Traffic_Light_With_Ultrasound_Sensor_BIPES
+under the MIT License below. The editor screenshots (08, 10 to 21) were taken
+from this build of BIPES (tools/tutorial-screenshots/shots.mjs).
+
+MIT License
+
+Copyright (c) 2023 LCKIDS LABS
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
