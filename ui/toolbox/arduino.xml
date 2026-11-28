@@ -267,7 +267,7 @@
 
     <sep></sep>
 
-   <category name="BIPES">
+   <category name="Arrow Sensors">
     <block type="project_metadata">
       <field name="NAME">Project INFO</field>
       <value name="project_author">

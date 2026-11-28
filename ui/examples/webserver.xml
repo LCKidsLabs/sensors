@@ -142,7 +142,7 @@
                                     <mutation items="10"/>
                                     <value name="ADD0">
                                       <block type="text" id="kJ~@:rJ3-i:qX0uS1xyl">
-                                        <field name="TEXT">BIPES WebServer</field>
+                                        <field name="TEXT">Arrow Sensors WebServer</field>
                                       </block>
                                     </value>
                                     <value name="ADD1">
@@ -194,7 +194,7 @@
                                   <block type="net_http_server_send_response" id="sE?M.0rdnw43ro,]yKp~">
                                     <value name="html">
                                       <shadow type="text" id="@FH1EeG4bjv2+FmB|rJv">
-                                        <field name="TEXT">You reached BIPES WebServer!</field>
+                                        <field name="TEXT">You reached Arrow Sensors WebServer!</field>
                                       </shadow>
                                       <block type="variables_get" id=")O}6nW3S~Jct^Gtt$-U8">
                                         <field name="VAR" id="r7,m)LIJH6l^iI+|=xwB">res</field>

@@ -266,7 +266,7 @@
     <category name="%{BKY_CATFUNCTIONS}" colour="%{BKY_PROCEDURES_HUE}" custom="PROCEDURE"></category>
 
     <sep></sep>
-   <category name="BIPES">
+   <category name="Arrow Sensors">
     <block type="project_metadata">
       <value name="project_author">
         <shadow type="text">
@@ -1965,7 +1965,7 @@ _
 		    <block type="net_get_request">
 			 <value name="URL">
 			 <block type="text">
-				<field name="TEXT">http://bipes.net.br/test.txt</field>
+				<field name="TEXT">http://example.com/</field>
 			 </block>
 			 </value>
 		    </block>
@@ -1982,7 +1982,7 @@ _
 <block type="net_get_request" id="5gsz(fK06Y^`q!^eqfl^">
 <value name="URL">
 <block type="text" id="$YN]pq|;%B-%rxn[)aK}">
-<field name="TEXT">http://bipes.net.br/test.txt</field>
+<field name="TEXT">http://example.com/</field>
 </block>
 </value>
 </block>
@@ -2082,7 +2082,7 @@ _
     <block type="net_http_server_send_response">
 	 <value name="html">
           <shadow type="text">
-            <field name="TEXT">You reached BIPES WebServer!</field>
+            <field name="TEXT">You reached Arrow Sensors WebServer!</field>
           </shadow>
         </value>
 
@@ -2129,12 +2129,12 @@ _
         </value>
         <value name="subject">
           <shadow type="text">
-            <field name="TEXT">Email from BIPES!</field>
+            <field name="TEXT">Email from Arrow Sensors!</field>
           </shadow>
         </value>
         <value name="contents">
           <shadow type="text">
-            <field name="TEXT">BIPES is nice!</field>
+            <field name="TEXT">Arrow Sensors is nice!</field>
           </shadow>
         </value>
       </block>
@@ -2328,7 +2328,7 @@ _
     <label text="1. Install the 3 files above"></label>
     <label text="2. Start Web Bluetooth REPL"></label>
     <label text="3. Pair the ESP32 with your device /"></label>
-    <label text="4. Go to https://bipes.net.br/beta2/ui/"></label>
+    <label text="4. Go to https://sensors.arrowcircuits.com/ui/"></label>
     <label text="5. Select the bluetooth option and Connect (Web Bluetooth)"></label>
     </category>
 

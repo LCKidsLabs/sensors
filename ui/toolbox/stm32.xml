@@ -1244,7 +1244,7 @@
     <block type="net_http_server_send_response">
 	 <value name="html">
           <shadow type="text">
-            <field name="TEXT">You reached BIPES WebServer!</field>
+            <field name="TEXT">You reached Arrow Sensors WebServer!</field>
           </shadow>
         </value>
 
@@ -1291,12 +1291,12 @@
         </value>
         <value name="subject">
           <shadow type="text">
-            <field name="TEXT">Email from BIPES!</field>
+            <field name="TEXT">Email from Arrow Sensors!</field>
           </shadow>
         </value>
         <value name="contents">
           <shadow type="text">
-            <field name="TEXT">BIPES is nice!</field>
+            <field name="TEXT">Arrow Sensors is nice!</field>
           </shadow>
         </value>
       </block>

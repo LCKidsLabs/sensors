@@ -266,7 +266,7 @@
     <category name="%{BKY_CATFUNCTIONS}" colour="%{BKY_PROCEDURES_HUE}" custom="PROCEDURE"></category>
 
     <sep></sep>
-   <category name="BIPES">
+   <category name="Arrow Sensors">
     <block type="project_metadata">
       <value name="project_author">
         <shadow type="text">
