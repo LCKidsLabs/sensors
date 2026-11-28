@@ -281,10 +281,10 @@ window.arcTutorialData = {
         {
           image: 'tutorials/trafficLight/02-parts.webp',
           text: {
-            en: 'You need: a Raspberry Pi Pico W, a breadboard, an HC-SR04 distance sensor, a red, a yellow and a green LED, three 330 Ω resistors, jumper wires and a USB cable.',
-            es: 'Necesitas: una Raspberry Pi Pico W, una protoboard, un sensor de distancia HC-SR04, un LED rojo, uno amarillo y uno verde, tres resistencias de 330 Ω, cables y un cable USB.',
-            fr: 'Il te faut : une Raspberry Pi Pico W, une plaque d’essai, un capteur de distance HC-SR04, une LED rouge, une jaune et une verte, trois résistances de 330 Ω, des fils et un câble USB.',
-            ru: 'Понадобятся: Raspberry Pi Pico W, макетная плата, датчик расстояния HC-SR04, красный, жёлтый и зелёный светодиоды, три резистора на 330 Ом, провода и USB-кабель.'
+            en: 'You need: a Raspberry Pi Pico W, a breadboard, an RCWL-1601 distance sensor, a red, a yellow and a green LED, three 330 Ω resistors, jumper wires and a USB cable. The RCWL-1601 works like an HC-SR04, so it uses the HCSR04 blocks.',
+            es: 'Necesitas: una Raspberry Pi Pico W, una protoboard, un sensor de distancia RCWL-1601, un LED rojo, uno amarillo y uno verde, tres resistencias de 330 Ω, cables y un cable USB. El RCWL-1601 funciona como un HC-SR04, así que usa los bloques HCSR04.',
+            fr: 'Il te faut : une Raspberry Pi Pico W, une plaque d’essai, un capteur de distance RCWL-1601, une LED rouge, une jaune et une verte, trois résistances de 330 Ω, des fils et un câble USB. Le RCWL-1601 fonctionne comme un HC-SR04 : il utilise donc les blocs HCSR04.',
+            ru: 'Понадобятся: Raspberry Pi Pico W, макетная плата, датчик расстояния RCWL-1601, красный, жёлтый и зелёный светодиоды, три резистора на 330 Ом, провода и USB-кабель. RCWL-1601 работает как HC-SR04, поэтому для него подходят блоки HCSR04.'
           },
           alt: {
             en: 'The parts: breadboard, Pico W, distance sensor, three LEDs and three resistors.',
