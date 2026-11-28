@@ -1,5 +1,5 @@
 var MSG = {
-    title: "BIPES",
+    title: "Arrow Sensors",
     blocks: "Блоки",
     files: "Файли",
     shared: "Спільні",
@@ -245,10 +245,10 @@ var MSG = {
 
     
     // Splash screen
-    splash_welcome: "Ласкаво просимо до BIPES!",
+    splash_welcome: "Ласкаво просимо до Arrow Sensors!",
     splash_footer: "Більше не показувати цей екран",
     splash_close: "Закрити",
-    splash_message: "<p><b>BIPES: Інтегрована платформа на основі блоків для вбудованих систем</b> дозволяє текстове та блочне програмування для кількох типів вбудованих систем та модулів Інтернету речей з використанням MicroPython, CircuitPython, Python або Snek. Ви можете підключати, програмувати, налагоджувати та моніторити кілька типів плат за допомогою мережі, USB або Bluetooth. Будь ласка, перегляньте список <a href=https://bipes.net.br/wp/boards/>сумісних плат тут</a>. Сумісні плати включають STM32, ESP32, ESP8266, Raspberry Pi Pico і навіть Arduino. <p><b>BIPES</b> є повністю <a href=https://bipes.net.br/wp/development/>відкритим вихідним кодом</a> і заснованим на HTML та JavaScript, тому не потрібна установка або конфігурація програмного забезпечення, і ви можете використовувати його офлайн! Ми сподіваємось, що BIPES буде корисним для вас, і що ви зможете насолоджуватись використанням BIPES. Якщо вам потрібна допомога, у нас тепер є <a href=https://github.com/BIPES/BIPES/discussions>форум для обговорень</a>, де ми також публікуємо <a href=https://github.com/BIPES/BIPES/discussions/categories/announcements>нові функції та оголошення про BIPES</a>. Не соромтесь користуватися ним! Також ми запрошуємо вас використовувати форум для зворотного зв'язку та пропозицій для BIPES!</p><p>Тепер ви можете легко завантажити MicroPython на ваш ESP32 або ESP8226 для використання з BIPES: <a href=https://bipes.net.br/flash/esp-web-tools/>https://bipes.net.br/flash/esp-web-tools/</a></p><p>Перегляньте книгу BIPES на <a href=https://bipes.net.br/wp/book-livro/>https://bipes.net.br/wp/book-livro/</a></p><p>Дякуємо від команди BIPES!</p>"
+    splash_message: "<p><b>Arrow Sensors</b> дає змогу програмувати плати, такі як ESP32, ESP8266, Raspberry Pi Pico та STM32, за допомогою блоків або тексту на MicroPython. Ви можете підключати, програмувати, налагоджувати та моніторити плату через USB, мережу або Bluetooth.</p><p>Arrow Sensors заснований на BIPES (Block based Integrated Platform for Embedded Systems) від команди BIPES, вільне програмне забезпечення за ліцензією GNU GPL v3.</p><p>Це збірка Arrow Circuits. Її вихідний код розташований за адресою <a href=https://github.com/LCKidsLabs/BIPES/tree/arrowcircuits>https://github.com/LCKidsLabs/BIPES/tree/arrowcircuits</a> за ліцензією GPL-3.0.</p>"
 
   
   

@@ -1,5 +1,5 @@
 var MSG = {
-  title: "BIPES",
+  title: "Arrow Sensors",
   blocks: "Bausteine",
   files: "Dateien",
   shared: "Teilen",
@@ -112,10 +112,10 @@ var MSG = {
   net_http_get_content: "HTTP Response Inhalt",
 
 //Splash screen
-  splash_welcome: "Willkommen bei BIPES",
+  splash_welcome: "Willkommen bei Arrow Sensors",
   splash_footer: "Dieses Fenster nicht mehr anzeigen",
   splash_close: "Schließen",
-  splash_message: "<p><b>BIPES (Block based Integrated Platform for Embedded Systems)</B> erlaubt blockbasierte Programmierung für verschiedene eingebetteter Systeme und IoT-Module mit Hilfe von MicroPython, CircuitPython, Python oder Snek. Es ist möglich sich mit verschiedenen Arten von Boards zu verbinden, sie zu programmieren, zu debuggen und sie zu überwachen, wahlweise über Netzwerk, USB oder Bluetooth. Kompatible Boards sind unter anderem STM32, ESP32, ESP8266, Raspberry Pi Pico und sogar Arduino. <a href=https://bipes.net.br/wp/boards/>Die Liste der kompatible Boards findest du hier</a>. <p><b>BIPES</b> ist vollständig <a href=https://bipes.net.br/wp/development/>Open Source</a> und basiert auf HTML und JavaScript, sodass keine Software installiert werden muss und auch offline gearbeitet werden kann! Wir hoffen BIPES ist nützlich für dich und dass du viel Spaß damit hast. Falls du Hilfe brauchst, haben wir jetzt <a href=https://github.com/BIPES/BIPES/discussions> ein Diskussionsforum</a>, wo wir auch über <a href=https://github.com/BIPES/BIPES/discussions/categories/announcements>neue Features berichten und Neuigkeiten ankündigen</a>. Du bist eingeladen es auch zu benutzen, zum Beispiel für Feedback oder Verbesserungsvorschläge! </p><p>Es ist jetzt auch möglich MicroPython direkt vom Browser aus auf deinen ESP32 oder ESP8266 zu flashen um BIPES benutzen zu können: <a href=https://bipes.net.br/flash/esp-web-tools/>https://bipes.net.br/flash/esp-web-tools/</a></p> <p>Viele Dank vom BIPES Team!</p>"
+  splash_message: "<p><b>Arrow Sensors</b> ermöglicht es, Boards wie ESP32, ESP8266, Raspberry Pi Pico und STM32 mit Blöcken oder Text in MicroPython zu programmieren. Du kannst ein Board über USB, das Netzwerk oder Bluetooth verbinden, programmieren, debuggen und überwachen.</p><p>Arrow Sensors basiert auf BIPES (Block based Integrated Platform for Embedded Systems) vom BIPES-Team, freie Software unter der GNU GPL v3.</p><p>Dies ist der Arrow-Circuits-Build. Der Quellcode liegt unter <a href=https://github.com/LCKidsLabs/BIPES/tree/arrowcircuits>https://github.com/LCKidsLabs/BIPES/tree/arrowcircuits</a> unter der GPL-3.0-Lizenz.</p>"
 
   
 

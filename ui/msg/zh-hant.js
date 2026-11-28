@@ -1,5 +1,5 @@
 var MSG = {
-  title: "BIPES",
+  title: "Arrow Sensors",
   blocks: "積木",
   files: "Files",
   shared: "Shared",
@@ -111,10 +111,10 @@ var MSG = {
   net_http_get_content: "HTTP Response content",
 
 //Splash screen
-  splash_welcome: "Welcome to BIPES!",
+  splash_welcome: "Welcome to Arrow Sensors!",
   splash_footer: "Do not show this screen again",
   splash_close: "Close",
-  splash_message: "<p><b>BIPES: Block based Integrated Platform for Embedded Systems</B> allows text and block based programming for several types of embedded systems and Internet of Things modules using MicroPython, CircuitPython, Python or Snek. You can connect, program, debug and monitor several types of boards using network, USB or Bluetooth. Please check a list of <a href=https://bipes.net.br/wp/boards/>compatible boards here</a>. Compatible boards include STM32, ESP32, ESP8266, Raspberry Pi Pico and even Arduino.  <p><b>BIPES</b> is fully <a href=https://bipes.net.br/wp/development/>open source</a> and based on HTML and JavaScript, so no software install or configuration is needed and you can use it offline! We hope BIPES is useful for you and that you can enjoy using BIPES. If you need help, we now have a <a href=https://github.com/BIPES/BIPES/discussions>discussion forum</a>, where we also post <a href=https://github.com/BIPES/BIPES/discussions/categories/announcements>new features and announcements about BIPES</a>. Feel free to use it! Also, we invite you to use the forum to leave feedbacks and suggestions for BIPES!</p><p>Now you can easily load MicroPython on your ESP32 or ESP8226 to use with BIPES: <a href=https://bipes.net.br/flash/esp-web-tools/>https://bipes.net.br/flash/esp-web-tools/</a></p> <p>Thank you from the BIPES Team!</p>"
+  splash_message: "<p><b>Arrow Sensors</b> lets you program boards such as the ESP32, ESP8266, Raspberry Pi Pico and STM32 with blocks or text, using MicroPython. You can connect, program, debug and monitor a board over USB, the network or Bluetooth.</p><p>Arrow Sensors is based on BIPES (Block based Integrated Platform for Embedded Systems) by the BIPES team, free software under the GNU GPL v3.</p><p>This is the Arrow Circuits build. Its source is at <a href=https://github.com/LCKidsLabs/BIPES/tree/arrowcircuits>https://github.com/LCKidsLabs/BIPES/tree/arrowcircuits</a> under the GPL-3.0 license.</p>"
 
   
 

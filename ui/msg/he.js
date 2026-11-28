@@ -165,10 +165,10 @@ var MSG = {
   mqtt_disconnect_tooltip: "נתק לקוח MQTT מהשרת.",
 
 //Splash screen
-  splash_welcome: "ברוכים הבאים ל-BIPES!",
+  splash_welcome: "ברוכים הבאים ל-Arrow Sensors!",
   splash_footer: "אל תציג את המסך הזה שוב",
   splash_close: "סגור",
-  splash_message: "<p><b>BIPES: פלטפורמה משולבת מבוססת קטע קוד למערכות משובצות</B> מאפשרת תכנות מבוסס טקסט וקטע קוד עבור מספר סוגים של מערכות משובצות ומודולים של האינטרנט של הדברים באמצעות MicroPython, CircuitPython, Python או Snek. אתה יכול לחבר, לתכנת, לנפות באגים ולנטר מספר סוגים של לוחות באמצעות רשת, USB או Bluetooth. אנא בדוק רשימה של <a href=https://bipes.net.br/wp/boards/>לוחות תואמים כאן</a>. לוחות תואמים כוללים STM32, ESP32, ESP8266, Raspberry Pi Pico ואפילו Arduino. <p><b>BIPES</b> הוא מלא <a href=https://bipes.net.br/wp/development/>קוד פתוח</a> ומבוסס על HTML ו-JavaScript, כך שאין התקנת תוכנה או יש צורך בתצורה ואתה יכול להשתמש בה במצב לא מקוון! אנו מקווים ש-BIPES שימושי עבורך ושתוכל ליהנות מהשימוש ב-BIPES. אם אתה צריך עזרה, יש לנו כעת <a href=https://github.com/BIPES/BIPES/discussions>פורום דיונים</a>, שבו אנו מפרסמים גם <a href=https://github.com/ BIPES/BIPES/discussions/categories/announcements>תכונות חדשות והכרזות על BIPES</a>. אתה מוזמן להשתמש בו! כמו כן, אנו מזמינים אותך להשתמש בפורום כדי להשאיר משוב והצעות עבור BIPES!</p><p>עכשיו אתה יכול לטעון בקלות את MicroPython ב-ESP32 או ESP8226 שלך לשימוש עם BIPES: <a href=https://bipes. net.br/flash/esp-web-tools/>https://bipes.net.br/flash/esp-web-tools/</a></p><p>Checkout BIPES הזמן ב-<a href= https://bipes.net.br/wp/book-livro/>https://bipes.net.br/wp/book-livro/</a></p> <p>תודה מצוות BIPES !</p>"
+  splash_message: "<p><b>Arrow Sensors</b> מאפשר לתכנת לוחות כמו ESP32, ESP8266, Raspberry Pi Pico ו-STM32 באמצעות קטעי קוד או טקסט, בעזרת MicroPython. אפשר לחבר, לתכנת, לנפות באגים ולנטר לוח דרך USB, הרשת או Bluetooth.</p><p>Arrow Sensors מבוסס על BIPES (Block based Integrated Platform for Embedded Systems) של צוות BIPES, תוכנה חופשית תחת GNU GPL v3.</p><p>זוהי גרסת Arrow Circuits. קוד המקור שלה נמצא בכתובת <a href=https://github.com/LCKidsLabs/BIPES/tree/arrowcircuits>https://github.com/LCKidsLabs/BIPES/tree/arrowcircuits</a> ברישיון GPL-3.0.</p>"
 
   
 

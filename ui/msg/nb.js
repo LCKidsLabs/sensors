@@ -1,5 +1,5 @@
 var MSG = {
-  title: "BIPES",
+  title: "Arrow Sensors",
   blocks: "Blokker",
   files: "Filer",
   shared: "Delt",
@@ -123,10 +123,10 @@ var MSG = {
   net_http_server_send_html: "HTML",
 
 //Splash screen
-  splash_welcome: "Velkommen til BIPES!",
+  splash_welcome: "Velkommen til Arrow Sensors!",
   splash_footer: "Ikke vise denne skjermen igjen",
   splash_close: "Lukk",
-  splash_message: "<p><b>BIPES: Blokkbasert Integrasjon for koblede systemer</B> Tillater tekst og blokkbasert programmering på forskjellige typer koblede systemer og IoT (Internet of Things)-moduler ved hjelp av MicroPython, CircuitPython, Python eller Snek. You kan koble, programmer, feilsøke og monitorere forskjellige kretskort via nettverk, USB eller Bluetooth. Sjekk listen over <a href=https://bipes.net.br/wp/boards/>kompatible kort her</a>. Kompatible kort inkluderer STM32, ESP32, ESP8266, Raspberry Pi Pico og til og med Arduino.  <p><b>BIPES</b> er fullstendig <a href=https://bipes.net.br/wp/development/>open source</a> og basert på HTML og JavaScript, så man trenger ikke installere eller konfigurere noe. Du kan også bruke det offline! Vi håper BIPES er nyttig for deg, og at du vil like og bruke BIPES. Hvis du trenger hjelp, så har vi et <a href=https://github.com/BIPES/BIPES/discussions>diskusjonsforum</a>, der vi også poster <a href=https://github.com/BIPES/BIPES/discussions/categories/announcements>nye funksjoner og kunngjøringer for BIPES</a>. Ta en kikk!Vi inviterer deg også til å bruke forumet til å legge igjen feedback og forslag for BIPES!</p><p>Nå kan du lett laste inn MicroPython på din ESP32 eller ESP8226 for å bruke med BIPES: <a href=https://bipes.net.br/flash/esp-web-tools/>https://bipes.net.br/flash/esp-web-tools/</a></p><p>Sjekk BIPES-boken her <a href=https://bipes.net.br/wp/book-livro/>https://bipes.net.br/wp/book-livro/</a></p> <p>Takk fra BIPES Teamet!</p>"
+  splash_message: "<p><b>Arrow Sensors</b> lar deg programmere kort som ESP32, ESP8266, Raspberry Pi Pico og STM32 med blokker eller tekst, ved hjelp av MicroPython. Du kan koble til, programmere, feilsøke og overvåke et kort via USB, nettverket eller Bluetooth.</p><p>Arrow Sensors er basert på BIPES (Block based Integrated Platform for Embedded Systems) fra BIPES-teamet, fri programvare under GNU GPL v3.</p><p>Dette er Arrow Circuits-bygget. Kildekoden ligger på <a href=https://github.com/LCKidsLabs/BIPES/tree/arrowcircuits>https://github.com/LCKidsLabs/BIPES/tree/arrowcircuits</a> under GPL-3.0-lisensen.</p>"
 
   
 
