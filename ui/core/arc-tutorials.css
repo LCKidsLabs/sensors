@@ -1,0 +1,282 @@
+/* Tutorial panel (core/arc-tutorials.js). The card floats over the top right of
+   the workspace: above the Blockly flyout (20) and below a dragged block (50),
+   the panels (997+), the splash dialog and the sign-in gate. */
+
+#arc_tutorials_button {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  flex: 0 0 auto;
+  margin: 0 .5rem 0 0;
+  padding: .3rem .75rem;
+  border: 1px solid #3298dc;
+  border-radius: 2rem;
+  background: #fff;
+  color: #1f6fa8;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: bold;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#arc_tutorials_button:hover { background: #eaf4fb; }
+#arc_tutorials_button:focus-visible,
+.arc-tut button:focus-visible,
+.arc-tut-picker button:focus-visible,
+.arc-tut-picker select:focus-visible,
+.arc-tut-zoom button:focus-visible {
+  outline: 3px solid #f0a500;
+  outline-offset: 2px;
+}
+#arc_tutorials_button svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+/* Icon only where the tabs would otherwise be squeezed; the name stays in title and for screen readers. */
+@media (max-width: 74.99em) {
+  #arc_tutorials_button { padding: .4rem; }
+  #arc_tutorials_button .arc-tut-open-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+
+.arc-tut-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.arc-tut {
+  position: fixed;
+  top: 4.25rem;
+  right: 1.5rem;
+  z-index: 45;
+  box-sizing: border-box;
+  width: 21rem;
+  max-width: calc(100vw - 1rem);
+  max-height: calc(100vh - 5rem);
+  overflow: auto;
+  border: 1px solid #b9c7d3;
+  border-radius: .75rem;
+  background: #fff;
+  color: #222;
+  box-shadow: 0 .25em 1em rgba(0, 0, 0, .25);
+  font-size: .92rem;
+  line-height: 1.4;
+}
+.arc-tut[hidden], .arc-tut [hidden], .arc-tut-picker[hidden], .arc-tut-zoom[hidden] { display: none !important; }
+
+.arc-tut-head {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  padding: .375rem .375rem .375rem .75rem;
+  border-bottom: 1px solid #e3e8ee;
+  background: #f3f8fc;
+  border-radius: .75rem .75rem 0 0;
+}
+.arc-tut.is-min .arc-tut-head { border-bottom: 0; border-radius: .75rem; }
+.arc-tut-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: .95rem;
+  font-weight: bold;
+  color: #1f6fa8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.arc-tut.is-min .arc-tut-title { cursor: pointer; }
+.arc-tut-mini-count { font-size: .8rem; color: #555; margin-right: .25rem; }
+
+.arc-tut-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: #333;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.arc-tut-icon:hover { border-color: #aaa; background: #fff; }
+.arc-tut-icon svg { width: 1rem; height: 1rem; fill: #3b6e93; }
+
+.arc-tut-body { padding: .625rem .75rem .5rem; }
+
+.arc-tut-imgbtn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid #dde3e9;
+  border-radius: .5rem;
+  background: #fafbfc;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.arc-tut-img {
+  display: block;
+  width: 100%;
+  height: 11rem;
+  object-fit: contain;
+}
+.arc-tut-text { margin: .625rem 0 .5rem; }
+
+.arc-tut-actions { margin: 0 0 .5rem; }
+.arc-tut-action {
+  padding: .35rem .9rem;
+  border: 1px solid #3298dc;
+  border-radius: 2rem;
+  background: #3298dc;
+  color: #fff;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.arc-tut-action:disabled { opacity: .6; cursor: default; }
+.arc-tut-note { margin-top: .25rem; font-size: .78rem; color: #555; }
+
+.arc-tut-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.arc-tut-step { font-size: .85rem; color: #444; }
+.arc-tut-arrow {
+  width: 2.5rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid #3298dc;
+  border-radius: 2rem;
+  background: #3298dc;
+  color: #fff;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.arc-tut-arrow:disabled { background: #fff; color: #9bb; border-color: #ccd; cursor: default; }
+
+@media (max-width: 40em) {
+  .arc-tut {
+    top: auto;
+    left: .5rem;
+    right: .5rem;
+    bottom: 2.25rem;
+    width: auto;
+    max-height: 60vh;
+    z-index: 75; /* full width here, so it has to sit above the Blockly toolbox (70) */
+  }
+  .arc-tut-img { height: 8.5rem; }
+}
+@media (max-height: 34em) {
+  .arc-tut-img { height: 6.5rem; }
+}
+
+/* Picker */
+.arc-tut-picker {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4rem 1rem 1rem;
+  box-sizing: border-box;
+  overflow: auto;
+  background: rgba(0, 0, 0, .35);
+}
+.arc-tut-picker-card {
+  box-sizing: border-box;
+  width: 40rem;
+  max-width: 100%;
+  padding: 1rem 1.25rem 1.25rem;
+  border-radius: .75rem;
+  background: #fff;
+  color: #222;
+  box-shadow: 0 .25em 1.5em rgba(0, 0, 0, .3);
+}
+.arc-tut-picker-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.arc-tut-picker-head h2 { flex: 1 1 auto; margin: 0; font-size: 1.3rem; color: #1f6fa8; }
+.arc-tut-lang { display: inline-flex; align-items: center; gap: .375rem; font-size: .85rem; }
+.arc-tut-lang select { font: inherit; padding: .125rem .25rem; }
+.arc-tut-picker-intro { margin: .5rem 0 .875rem; font-size: .9rem; color: #444; }
+.arc-tut-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: .875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.arc-tut-deck {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0 0 .625rem;
+  border: 1px solid #cfd8e0;
+  border-radius: .625rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+.arc-tut-deck:hover { border-color: #3298dc; box-shadow: 0 0 0 2px rgba(50, 152, 220, .25); }
+.arc-tut-deck[aria-current="true"] { border-color: #3298dc; }
+.arc-tut-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #f3f5f7;
+  margin-bottom: .5rem;
+}
+.arc-tut-deck-name { padding: 0 .75rem; font-weight: bold; color: #1f6fa8; }
+.arc-tut-deck-summary { padding: .125rem .75rem 0; font-size: .85rem; color: #444; }
+.arc-tut-deck-steps { padding: .25rem .75rem 0; font-size: .78rem; color: #666; }
+
+/* Bigger picture */
+.arc-tut-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 100002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, .75);
+  cursor: zoom-out;
+}
+.arc-tut-zoom-img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: .5rem;
+  background: #fff;
+  box-shadow: 0 .25em 1.5em rgba(0, 0, 0, .5);
+}
+.arc-tut-zoom-close {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  background: #fff;
+  border-color: #ccc;
+}
+
+/* Room for the Tutorials button on mid-width screens: the board list is otherwise as
+   wide as its longest board name and squeezes the tabs. Its menu still shows full names. */
+@media (min-width: 60em) and (max-width: 100em) {
+  #device_selector { max-width: 15rem; }
+}
