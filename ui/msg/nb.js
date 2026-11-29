@@ -126,7 +126,7 @@ var MSG = {
   splash_welcome: "Velkommen til Arrow Sensors!",
   splash_footer: "Ikke vise denne skjermen igjen",
   splash_close: "Lukk",
-  splash_message: "<p><b>Arrow Sensors</b> lar deg programmere kort som ESP32, ESP8266, Raspberry Pi Pico og STM32 med blokker eller tekst, ved hjelp av MicroPython. Du kan koble til, programmere, feilsøke og overvåke et kort via USB, nettverket eller Bluetooth.</p><p>Arrow Sensors er basert på BIPES (Block based Integrated Platform for Embedded Systems) fra BIPES-teamet, fri programvare under GNU GPL v3.</p><p>Dette er Arrow Circuits-bygget. Kildekoden ligger på <a href=https://github.com/LCKidsLabs/BIPES/tree/arrowcircuits>https://github.com/LCKidsLabs/BIPES/tree/arrowcircuits</a> under GPL-3.0-lisensen.</p>"
+  splash_message: "<p><b>Arrow Sensors</b> lar deg programmere kort som ESP32, ESP8266, Raspberry Pi Pico og STM32 med blokker eller tekst, ved hjelp av MicroPython. Du kan koble til, programmere, feilsøke og overvåke et kort via USB, nettverket eller Bluetooth.</p><p>Arrow Sensors er basert på BIPES (Block based Integrated Platform for Embedded Systems) fra BIPES-teamet, fri programvare under GNU GPL v3.</p><p>Dette er Arrow Circuits-bygget. Kildekoden ligger på <a href=https://github.com/LCKidsLabs/sensors/tree/arrowcircuits>https://github.com/LCKidsLabs/sensors/tree/arrowcircuits</a> under GPL-3.0-lisensen.</p>"
 
   
 

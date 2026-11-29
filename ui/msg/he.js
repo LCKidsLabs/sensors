@@ -168,7 +168,7 @@ var MSG = {
   splash_welcome: "ברוכים הבאים ל-Arrow Sensors!",
   splash_footer: "אל תציג את המסך הזה שוב",
   splash_close: "סגור",
-  splash_message: "<p><b>Arrow Sensors</b> מאפשר לתכנת לוחות כמו ESP32, ESP8266, Raspberry Pi Pico ו-STM32 באמצעות קטעי קוד או טקסט, בעזרת MicroPython. אפשר לחבר, לתכנת, לנפות באגים ולנטר לוח דרך USB, הרשת או Bluetooth.</p><p>Arrow Sensors מבוסס על BIPES (Block based Integrated Platform for Embedded Systems) של צוות BIPES, תוכנה חופשית תחת GNU GPL v3.</p><p>זוהי גרסת Arrow Circuits. קוד המקור שלה נמצא בכתובת <a href=https://github.com/LCKidsLabs/BIPES/tree/arrowcircuits>https://github.com/LCKidsLabs/BIPES/tree/arrowcircuits</a> ברישיון GPL-3.0.</p>"
+  splash_message: "<p><b>Arrow Sensors</b> מאפשר לתכנת לוחות כמו ESP32, ESP8266, Raspberry Pi Pico ו-STM32 באמצעות קטעי קוד או טקסט, בעזרת MicroPython. אפשר לחבר, לתכנת, לנפות באגים ולנטר לוח דרך USB, הרשת או Bluetooth.</p><p>Arrow Sensors מבוסס על BIPES (Block based Integrated Platform for Embedded Systems) של צוות BIPES, תוכנה חופשית תחת GNU GPL v3.</p><p>זוהי גרסת Arrow Circuits. קוד המקור שלה נמצא בכתובת <a href=https://github.com/LCKidsLabs/sensors/tree/arrowcircuits>https://github.com/LCKidsLabs/sensors/tree/arrowcircuits</a> ברישיון GPL-3.0.</p>"
 
   
 

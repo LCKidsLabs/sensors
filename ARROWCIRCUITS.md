@@ -1,12 +1,14 @@
 # Arrow Sensors, the Arrow Circuits build of BIPES
 
-This is the `arrowcircuits` branch of the LCKidsLabs fork of BIPES (https://github.com/LCKidsLabs/BIPES). It is based on the upstream `offline` branch at commit `06a31030c08be22e6ad9d1d3493d4d54d63bb68c`.
+This is the `arrowcircuits` branch of the LCKidsLabs fork of BIPES (https://github.com/LCKidsLabs/sensors). It is based on the upstream `offline` branch at commit `06a31030c08be22e6ad9d1d3493d4d54d63bb68c`.
 
 This build is called **Arrow Sensors**. It is served as static files at https://sensors.arrowcircuits.com (it was bipes.arrowcircuits.com). The commit that is deployed is always pushed to this public fork first, so the source of what is running is available under the GPL-3.0. The BIPES license (`LICENSE`) and credit are kept; the About text credits BIPES and its GPL v3 license in plain text and links this fork's source.
 
 ## Rename to Arrow Sensors (2026-11-28)
 
 The user-visible name changed from BIPES to Arrow Sensors: the page title, the header text (the BIPES logo mark is hidden in `ui/style.css`), the manifest, the About and welcome text in every `ui/msg` language, the toolbox category and sample text, the tutorial deck name, the generated-code header and the server messages.
+
+GitHub repo renamed 2026-11-28 from LCKidsLabs/BIPES to LCKidsLabs/sensors; the old URL redirects. The local clone folder is still BIPES.
 
 Kept on purpose: repo and branch names, the `.bipes.xml` file type, `bipesInstall`, JS ids, the `$BIPES-DATA` plot token, the `BIPES-BLE` device name, the board-side `ui/pylibs` files, the XML namespace and `LICENSE`.
 
