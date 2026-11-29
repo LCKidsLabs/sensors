@@ -145,12 +145,18 @@
     var count = el_ ('span', 'arc-tut-mini-count');
     var all = button_ ('arc-tut-icon arc-tut-all', '', '');
     all.appendChild (gridIcon_ ());
+    var pop = button_ ('arc-tut-icon arc-tut-popout', '', '');
+    pop.id = 'arc_tut_popout';
+    pop.appendChild (popoutIcon_ ());
+    var popSr = el_ ('span', 'arc-tut-sr');
+    pop.appendChild (popSr);
     var min = button_ ('arc-tut-icon arc-tut-min', '', '');
     min.appendChild (el_ ('span', 'arc-tut-glyph', ''));
     var close = button_ ('arc-tut-icon arc-tut-close', '', '×');
     head.appendChild (title);
     head.appendChild (count);
     head.appendChild (all);
+    head.appendChild (pop);
     head.appendChild (min);
     head.appendChild (close);
 
@@ -181,10 +187,11 @@
     card.appendChild (body);
     document.body.appendChild (card);
 
-    parts = {title: title, count: count, all: all, min: min, close: close, body: body, imgBtn: imgBtn, img: img,
+    parts = {title: title, count: count, all: all, pop: pop, popSr: popSr, min: min, close: close, body: body, imgBtn: imgBtn, img: img,
       zoomHint: zoomHint, text: text, actions: actions, prev: prev, step: step, next: next};
 
     all.onclick = function () { openPicker_ (all); };
+    pop.onclick = popOut_;
     min.onclick = function () { setMin_ (!S.min); };
     title.onclick = function () { if (S.min) setMin_ (false); };
     close.onclick = closeCard_;
@@ -223,6 +230,52 @@
     return svg;
   }
 
+  /** Bootstrap Icons v1.11.3 box-arrow-up-right (MIT), inline. */
+  function popoutIcon_ () {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS (ns, 'svg');
+    svg.setAttribute ('viewBox', '0 0 16 16');
+    svg.setAttribute ('width', '16');
+    svg.setAttribute ('height', '16');
+    svg.setAttribute ('fill', 'currentColor');
+    svg.setAttribute ('aria-hidden', 'true');
+    svg.setAttribute ('focusable', 'false');
+    [
+      'M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5',
+      'M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z'
+    ].forEach (function (d) {
+      var p = document.createElementNS (ns, 'path');
+      p.setAttribute ('fill-rule', 'evenodd');
+      p.setAttribute ('d', d);
+      svg.appendChild (p);
+    });
+    return svg;
+  }
+
+  /** Address of the standalone tutorial page for the open deck and step. */
+  function standaloneUrl_ (id, step1, lang) {
+    return new URL ('tutorial.html', location.href).href + '?deck=' + encodeURIComponent (id) +
+      '&step=' + step1 + '&lang=' + lang;
+  }
+
+  /** Open the open deck in its own small window; close the card only when a window opened. */
+  function popOut_ () {
+    if (!S.deck) return;
+    var url = standaloneUrl_ (S.deck, S.step + 1, lang_ ());
+    var w = window.open (url, 'arc-tutorials', 'popup,width=520,height=760');
+    if (!w) w = window.open (url, '_blank');
+    if (!w) {
+      var a = document.createElement ('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      document.body.appendChild (a);
+      a.click ();
+      a.remove ();
+    }
+    if (w) closeCard_ ();
+  }
+
   function renderCard_ () {
     var deck = deck_ (S.deck);
     if (!deck) return;
@@ -243,6 +296,8 @@
     parts.body.hidden = S.min;
 
     setLabel_ (parts.all, ui_ ('all'));
+    setLabel_ (parts.pop, ui_ ('popout'));
+    parts.popSr.textContent = ui_ ('popout');
     setLabel_ (parts.min, S.min ? ui_ ('expand') : ui_ ('minimise'));
     parts.min.setAttribute ('aria-expanded', S.min ? 'false' : 'true');
     parts.min.setAttribute ('aria-controls', 'arc_tut_body');

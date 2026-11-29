@@ -5,7 +5,10 @@
 //
 // Exits non-zero if any test fails.
 import assert from 'node:assert/strict';
-import {startServer, launch, openEditor, waitForEditor} from './harness.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {startServer, launch, openEditor, waitForEditor, repoRoot} from './harness.mjs';
 
 const KNOWN_PAGE_ERRORS = [/ADAPTIVE_THRESH_GAUSSIAN_C/]; // upstream jsCv, not ours
 const TOKEN = 'AbCdEfGhIjKlMnOpQrStUv';
@@ -294,6 +297,231 @@ test('every deck picture exists', async (b, base) => {
     return m;
   });
   assert.deepEqual(missing, []);
+  await context.close();
+});
+
+// ---------------------------------------------------------------------------
+// Editor polish: brand lockup (Spec A) and tutorials pop-out (Spec B).
+
+const PORTAL_LOGO = path.resolve(repoRoot, '..', 'arrowcircuits.com', 'src', 'ArrowCircuits.Web', 'wwwroot', 'images', 'logo.svg');
+
+test('brand lockup: icon and text on one line at 1280 and 721; text hidden, icon and named link kept at 720 and 360', async (b, base) => {
+  const {page, context} = await editor(b, base);
+  const link = () => page.getByRole('link', {name: 'Arrow Sensors', exact: true});
+  for (const w of [1280, 721]) {
+    await page.setViewportSize({width: w, height: 800});
+    const icon = await page.locator('#arc_brand .arc-brand-icon').boundingBox();
+    const text = await page.locator('#arc_brand .arc-brand-text').boundingBox();
+    assert.ok(text.width > 40 && text.height > 10, 'text visible at ' + w);
+    assert.ok(text.x > icon.x + icon.width - 1, 'text sits beside the icon at ' + w);
+    assert.ok(Math.abs((text.y + text.height / 2) - (icon.y + icon.height / 2)) < 4, 'one line at ' + w);
+    assert.equal(await link().count(), 1);
+  }
+  for (const w of [720, 360]) {
+    await page.setViewportSize({width: w, height: 800});
+    const text = await page.locator('#arc_brand .arc-brand-text').boundingBox();
+    assert.ok(text.width <= 1 && text.height <= 1, 'text visually hidden at ' + w);
+    const icon = await page.locator('#arc_brand .arc-brand-icon').boundingBox();
+    assert.deepEqual([icon.width, icon.height], [32, 32]);
+    assert.equal(await link().count(), 1, 'link found by its full name at ' + w);
+    assert.equal(await page.locator('#arc_brand .arc-brand-icon').evaluate((i) => i.complete && i.naturalWidth > 0), true);
+  }
+  await context.close();
+});
+
+test('brand lockup: colour, bar, home link, title, icon equals the portal logo, no foreign request', async (b, base) => {
+  const {page, context} = await editor(b, base, {waitGate: false});
+  const foreign = [];
+  page.on('request', (r) => { if (/arc-icon/.test(r.url()) && new URL(r.url()).origin !== base) foreign.push(r.url()); });
+  await waitForEditor(page);
+  const cs = await page.locator('#arc_brand').evaluate((a) => ({color: getComputedStyle(a).color,
+    bar: getComputedStyle(document.querySelector('.top-menu')).backgroundColor, body: getComputedStyle(document.body).backgroundColor,
+    href: a.getAttribute('href'), title: a.title, label: a.getAttribute('aria-label'), weight: getComputedStyle(a).fontWeight}));
+  assert.equal(cs.color, 'rgb(31, 111, 165)');
+  assert.ok(cs.bar === 'rgb(255, 255, 255)' || cs.bar === 'rgba(0, 0, 0, 0)');
+  assert.equal(cs.body, 'rgb(255, 255, 255)');
+  assert.equal(cs.href, '/');
+  assert.equal(cs.title, 'Arrow Sensors home');
+  assert.equal(cs.label, 'Arrow Sensors');
+  assert.equal(cs.weight, '600');
+  assert.equal(await page.locator('#arc_brand').evaluate((a) => a.href), base + '/');
+  assert.deepEqual(foreign, []);
+  const mine = createHash('sha256').update(fs.readFileSync(path.join(repoRoot, 'ui', 'media', 'arc-icon.svg'))).digest('hex');
+  if (fs.existsSync(PORTAL_LOGO)) {
+    assert.equal(mine, createHash('sha256').update(fs.readFileSync(PORTAL_LOGO)).digest('hex'));
+  } else console.log('      (portal logo.svg not found next to this clone; hash check skipped)');
+  await context.close();
+});
+
+async function openPanel (page, deck, step) {
+  await page.evaluate(([d, n]) => arcTutorials.open(d, n), [deck, step]);
+  await card(page).waitFor({state: 'visible'});
+}
+
+test('pop-out button: in the header left of shrink, named, inline svg, keyboard operable', async (b, base) => {
+  const {page, context} = await editor(b, base);
+  await openPanel(page, 'getStarted', 2);
+  const info = await page.locator('#arc_tut_popout').evaluate((e) => ({
+    type: e.type, name: e.getAttribute('aria-label'), title: e.title, sr: e.querySelector('.arc-tut-sr').textContent,
+    paths: e.querySelectorAll('svg path[fill-rule="evenodd"]').length, vb: e.querySelector('svg').getAttribute('viewBox'),
+    next: e.nextElementSibling.className, hasImg: !!e.querySelector('img')}));
+  assert.equal(info.type, 'button');
+  assert.equal(info.name, 'Open in a new window');
+  assert.equal(info.title, 'Open in a new window');
+  assert.equal(info.sr, 'Open in a new window');
+  assert.equal(info.paths, 2);
+  assert.equal(info.vb, '0 0 16 16');
+  assert.ok(info.next.includes('arc-tut-min'));
+  assert.equal(info.hasImg, false);
+  assert.equal(await page.getByRole('button', {name: 'Open in a new window'}).count(), 1);
+  await page.evaluate(() => { window.__opened = []; window.open = function () { window.__opened.push([].slice.call(arguments)); return {}; }; });
+  await page.focus('#arc_tut_popout');
+  await page.keyboard.press('Enter');
+  assert.equal((await page.evaluate(() => window.__opened)).length, 1);
+  await context.close();
+});
+
+test('pop-out: opens the named 520x760 popup on the same deck and step, closes the panel, reuses the window', async (b, base) => {
+  const {page, context} = await editor(b, base);
+  await page.evaluate(() => {
+    window.__opens = [];
+    const orig = window.open.bind(window);
+    window.open = function () { window.__opens.push([].slice.call(arguments)); return orig.apply(window, arguments); };
+  });
+  await openPanel(page, 'getStarted', 2);
+  const popupP = context.waitForEvent('page');
+  await page.click('#arc_tut_popout');
+  const popup = await popupP;
+  const opens = await page.evaluate(() => window.__opens);
+  assert.equal(opens.length, 1);
+  assert.equal(opens[0][0], base + '/ui/tutorial.html?deck=getStarted&step=3&lang=en');
+  assert.equal(opens[0][1], 'arc-tutorials');
+  assert.equal(opens[0][2], 'popup,width=520,height=760');
+  await popup.waitForSelector('#tut-count');
+  assert.equal(await popup.locator('#tut-count').textContent(), 'Step 3 of 8');
+  assert.equal(await popup.evaluate(() => window.name), 'arc-tutorials');
+  assert.equal(await visible(page, '#arc_tut'), false, 'panel closed');
+  await openPanel(page, 'trafficLight', 4);
+  await page.click('#arc_tut_popout');
+  await popup.waitForURL('**/tutorial.html?deck=trafficLight&step=5&lang=en');
+  assert.equal(context.pages().filter((p) => p.url().includes('tutorial.html')).length, 1, 'one pop-out window');
+  assert.equal(await popup.locator('#tut-count').textContent(), 'Step 5 of 22');
+  await context.close();
+});
+
+test('pop-out fallbacks: new tab, then a synthetic link; the panel stays open when nothing opened', async (b, base) => {
+  const {page, context} = await editor(b, base);
+  await openPanel(page, 'getStarted', 0);
+  await page.evaluate(() => {
+    window.__calls = []; window.__clicks = [];
+    window.open = function () { window.__calls.push([].slice.call(arguments)); return null; };
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a');
+      if (a && a.target === '_blank') { window.__clicks.push({href: a.href, rel: a.rel}); e.preventDefault(); }
+    }, true);
+  });
+  await page.click('#arc_tut_popout');
+  const r = await page.evaluate(() => ({calls: window.__calls, clicks: window.__clicks, left: document.querySelectorAll('a[target=_blank]').length}));
+  assert.equal(r.calls.length, 2);
+  assert.equal(r.calls[0][1], 'arc-tutorials');
+  assert.equal(r.calls[1][1], '_blank');
+  assert.equal(r.clicks.length, 1);
+  assert.equal(r.clicks[0].href, base + '/ui/tutorial.html?deck=getStarted&step=1&lang=en');
+  assert.equal(r.clicks[0].rel, 'noopener');
+  assert.equal(r.left, 0, 'synthetic link removed');
+  assert.equal(await visible(page, '#arc_tut'), true, 'panel stays open');
+  // First call blocked, second works: the tab is used and the panel closes.
+  await page.evaluate(() => { let n = 0; window.open = function () { return n++ ? {} : null; }; });
+  await page.click('#arc_tut_popout');
+  assert.equal(await visible(page, '#arc_tut'), false);
+  await context.close();
+});
+
+async function standalone (b, base, query, o = {}) {
+  const context = await b.newContext({viewport: o.viewport || {width: 520, height: 760}});
+  const page = await context.newPage();
+  const errors = [];
+  const requested = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('request', (r) => requested.push(r.url()));
+  await page.goto(base + '/ui/tutorial.html' + query);
+  return {context, page, errors, requested};
+}
+
+test('standalone page: works with no editor, reload keeps deck, step and language', async (b, base) => {
+  const {context, page, errors, requested} = await standalone(b, base, '?deck=getStarted&step=3&lang=es');
+  assert.equal(await page.locator('#tut-count').textContent(), 'Paso 3 de 8');
+  assert.equal(await page.title(), (await page.locator('#tut-title').textContent()) + ' - Arrow Sensors');
+  assert.equal(await page.locator('#arc_brand').getAttribute('href'), '/');
+  const loaded = requested.map((u) => new URL(u).pathname);
+  for (const forbidden of ['blockly', 'style.css', 'arc-portal.js', 'arc-tutorials.js', '/api/']) {
+    assert.ok(!loaded.some((p) => p.includes(forbidden)), 'must not load ' + forbidden);
+  }
+  assert.ok(loaded.some((p) => p.endsWith('/core/arc-tutorials.css')));
+  await page.reload();
+  assert.equal(await page.locator('#tut-count').textContent(), 'Paso 3 de 8');
+  assert.equal(new URL(page.url()).search, '?deck=getStarted&step=3&lang=es');
+  assert.equal(await page.locator('#tut-image').evaluate((i) => i.complete && i.naturalWidth > 0), true);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('standalone page: step is clamped, an unknown deck shows the picker, default language is English', async (b, base) => {
+  let r = await standalone(b, base, '?deck=getStarted&step=999&lang=en');
+  assert.equal(await r.page.locator('#tut-count').textContent(), 'Step 8 of 8');
+  assert.equal(new URL(r.page.url()).search, '?deck=getStarted&step=8&lang=en');
+  assert.equal(await r.page.locator('#tut-next').isDisabled(), true);
+  await r.context.close();
+  r = await standalone(b, base, '?deck=getStarted&step=0&lang=en');
+  assert.equal(await r.page.locator('#tut-count').textContent(), 'Step 1 of 8');
+  assert.equal(await r.page.locator('#tut-prev').isDisabled(), true);
+  await r.context.close();
+  for (const q of ['?deck=nope', '']) {
+    r = await standalone(b, base, q);
+    assert.deepEqual(await r.page.locator('.tut-picker a').evaluateAll((l) => l.map((a) => new URL(a.href).searchParams.get('deck'))), ['getStarted', 'trafficLight']);
+    assert.equal(await r.page.locator('#tut-nav').isVisible(), false);
+    await r.page.click('.tut-picker a[href*="trafficLight"]');
+    assert.equal(await r.page.locator('#tut-count').textContent(), 'Step 1 of 22');
+    await r.context.close();
+  }
+});
+
+test('standalone page: prev, next and arrow keys change the step and rewrite the URL without adding history', async (b, base) => {
+  const {context, page} = await standalone(b, base, '?deck=getStarted&step=1&lang=en');
+  const hist = await page.evaluate(() => history.length);
+  const q = () => new URL(page.url()).search;
+  await page.click('#tut-next');
+  assert.equal(q(), '?deck=getStarted&step=2&lang=en');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(q(), '?deck=getStarted&step=3&lang=en');
+  await page.keyboard.press('ArrowLeft');
+  await page.click('#tut-prev');
+  assert.equal(q(), '?deck=getStarted&step=1&lang=en');
+  assert.equal(await page.locator('#tut-prev').isDisabled(), true);
+  for (let i = 0; i < 10; i++) await page.keyboard.press('ArrowRight');
+  assert.equal(q(), '?deck=getStarted&step=8&lang=en');
+  assert.equal(await page.locator('#tut-next').isDisabled(), true);
+  assert.equal(await page.evaluate(() => history.length), hist);
+  await page.selectOption('#tut-lang', 'fr');
+  assert.equal(q(), '?deck=getStarted&step=8&lang=fr');
+  assert.equal(await page.locator('#tut-count').textContent(), 'Étape 8 sur 8');
+  assert.equal(await page.evaluate(() => history.length), hist);
+  assert.equal(await page.locator('.tut-step:not([hidden])').count(), 1);
+  await context.close();
+});
+
+test('standalone page: print media shows the lockup, the title and every step, hides the nav', async (b, base) => {
+  const {context, page} = await standalone(b, base, '?deck=getStarted&step=2&lang=en');
+  await page.emulateMedia({media: 'print'});
+  assert.equal(await page.locator('#arc_brand').isVisible(), true);
+  assert.equal(await page.locator('#tut-title').isVisible(), true);
+  assert.equal(await page.locator('#tut-nav').isVisible(), false);
+  assert.equal(await page.locator('#tut-print').isVisible(), false);
+  const steps = await page.locator('.tut-step').evaluateAll((l) => l.map((s) => getComputedStyle(s).display));
+  assert.equal(steps.length, 8);
+  assert.ok(steps.every((d) => d === 'block'), 'every step shown');
+  assert.equal(await page.locator('.tut-step').first().evaluate((s) => getComputedStyle(s).breakInside), 'avoid');
+  assert.equal(await page.locator('body').evaluate((e) => getComputedStyle(e).fontSize), '16px');
   await context.close();
 });
 

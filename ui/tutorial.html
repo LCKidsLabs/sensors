@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" value="notranslate">
+  <title>Arrow Sensors tutorials</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./media/icon/favicon-32x32.png">
+  <link rel="stylesheet" href="core/arc-tutorials.css">
+  <style>
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: #fff; color: #222;
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .arc-brand{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 8px;border-radius:8px;
+      color:#1f6fa5;text-decoration:none;flex:none;
+      font:600 20px/1 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;white-space:nowrap}
+    .arc-brand:hover{background:rgba(0,0,0,.06)}
+    .arc-brand:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+    .arc-brand-icon{width:32px;height:32px;flex:none}
+    @media (max-width:720px){
+      .arc-brand-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+
+    header { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      min-height: 56px; box-sizing: border-box; padding: 0 8px; border-bottom: 1px solid #ccc; }
+    .tut-lang { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; }
+    .tut-lang select { font: inherit; padding: 2px 4px; }
+    .tut-wrap { max-width: 720px; margin: 0 auto; padding: 12px 16px 24px; }
+    h1 { font-size: 1.4rem; line-height: 1.25; margin: 8px 0 12px; color: #1f6fa5; }
+    .tut-step img { display: block; max-width: 100%; height: auto; margin: 0 auto 12px; border: 1px solid #e3e8ee; border-radius: 6px; }
+    .tut-text { margin: 0 0 12px; }
+    .tut-num { font-weight: 600; color: #555; margin: 0 0 4px; }
+    #tut-nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; padding-top: 8px; }
+    #tut-nav[hidden] { display: none; }
+    #tut-nav button { font: inherit; padding: 6px 14px; border: 1px solid #1f6fa5; border-radius: 6px;
+      background: #fff; color: #1f6fa5; cursor: pointer; }
+    #tut-nav button:hover:not(:disabled) { background: #eaf4fb; }
+    #tut-nav button:disabled { border-color: #bbb; color: #767676; cursor: default; }
+    #tut-nav button:focus-visible, .tut-lang select:focus-visible, .tut-picker a:focus-visible {
+      outline: 3px solid #f0a500; outline-offset: 2px; }
+    #tut-count { min-width: 8rem; text-align: center; }
+    .tut-picker { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .tut-picker a { display: flex; gap: 12px; align-items: center; padding: 8px; border: 1px solid #ccc;
+      border-radius: 8px; color: inherit; text-decoration: none; }
+    .tut-picker a:hover { background: #eaf4fb; }
+    .tut-picker img { width: 96px; height: auto; flex: none; border-radius: 4px; }
+    .tut-picker strong { display: block; color: #1f6fa5; }
+    .tut-picker span { font-size: .9rem; color: #444; }
+
+    @media print {
+      body { font-size: 12pt; color: #000; background: #fff; }
+      h1 { color: #000; }
+      #tut-nav, .tut-lang { display: none !important; }
+      header { border-bottom: 1px solid #000; }
+      .arc-brand { color: #000; }
+      .tut-step[hidden] { display: block !important; }
+      .tut-step { break-inside: avoid; margin: 0 0 16pt; }
+      .tut-step img { max-width: 100%; height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a id="arc_brand" class="arc-brand" href="/" aria-label="Arrow Sensors" title="Arrow Sensors home">
+      <img class="arc-brand-icon" src="media/arc-icon.svg" alt="" width="32" height="32">
+      <span class="arc-brand-text">Arrow Sensors</span>
+    </a>
+    <label class="tut-lang"><span id="tut-lang-label">Language</span>
+      <select id="tut-lang">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="ru">Русский</option>
+      </select>
+    </label>
+  </header>
+  <div class="tut-wrap">
+    <h1 id="tut-title">Arrow Sensors tutorials</h1>
+    <main id="tut-main"></main>
+    <nav id="tut-nav" aria-label="Tutorial steps" hidden>
+      <button type="button" id="tut-prev">Previous step</button>
+      <span id="tut-count" aria-live="polite"></span>
+      <button type="button" id="tut-next">Next step</button>
+      <button type="button" id="tut-print">Print</button>
+    </nav>
+  </div>
+  <script src="tutorials/decks.js"></script>
+  <script src="core/arc-tutorial-page.js"></script>
+</body>
+</html>

@@ -86,6 +86,9 @@ A step-by-step tutorial card over the editor, like the one in Scratch: deck titl
 - Traffic light pictures: the photos and breadboard drawings are resized from https://github.com/LCKidsLabs/Traffic_Light_With_Ultrasound_Sensor_BIPES (MIT, Copyright (c) 2023 LCKIDS LABS; `ui/tutorials/trafficLight/LICENSE.txt`). Every editor picture in both decks is a screenshot of this build.
 - `ui/pylibs/hcsr04.py` is the traffic light repo's copy of the HC-SR04 driver (from rsc1975/micropython-hcsr04; its header says Apache License 2.0), so the plain-file fallback of `installPyLib` finds it too.
 
+- Pop-out: the card header has a "Open in a new window" button (`#arc_tut_popout`) that opens `ui/tutorial.html?deck=<id>&step=<n>&lang=<code>` in a named 520x760 window (`arc-tutorials`; falls back to a new tab, then a synthetic link) and closes the card only if a window opened. The page (`ui/tutorial.html`, `ui/core/arc-tutorial-page.js`) loads no editor code, keeps deck, step and language in the address with `history.replaceState`, shows a picker for an unknown deck, and prints every step.
+- Header: the brand lockup (`a#arc_brand`, icon `ui/media/arc-icon.svg`, a byte copy of the portal logo) replaces the old text logo; below 721 px only the icon shows.
+
 ### Adding a deck
 
 1. Add an object to `decks` in `ui/tutorials/decks.js`: `id` (letters only; it is the `?tutorial=` value), `thumb`, `name` and `summary` (`{en, es, fr, ru}`), optionally `finished` (path of a `.bipes.xml` file for "Load the finished program"), and `steps`: each `{image, text: {en, es, fr, ru}, alt: {en, es, fr, ru}}`, optionally `action`. Missing languages fall back to English. Name blocks and toolbox groups the way the editor shows them in that language.
