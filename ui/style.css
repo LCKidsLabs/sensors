@@ -86,25 +86,14 @@ h1 {
   box-sizing: border-box;
   border-bottom: 1px solid #ccc;
 }
-.top-menu > .logo {
-  display: flex;
-  align-items: center;
-  font-size: 2rem;
-  font-weight: 600;
-  line-height: 1.125;
-  color: #3298dc;
-}
-
-.top-menu > .logo:before  {
-  content:"";
-  display: none;
-  width: 2rem;
-  height: 2rem;
-  background-size: cover;
-  background-image: url(media/icons.svg);
-  background-size: auto 4rem;
-  background-position: left calc(-2rem*8) top; /* heigth * index in icons.svg */
-}
+.arc-brand{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 8px;border-radius:8px;
+  color:#1f6fa5;text-decoration:none;flex:none;
+  font:600 20px/1 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;white-space:nowrap}
+.arc-brand:hover{background:rgba(0,0,0,.06)}
+.arc-brand:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.arc-brand-icon{width:32px;height:32px;flex:none}
+@media (max-width:720px){
+  .arc-brand-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 
 .top-menu > .tabs {
   margin: 0 0.5rem;
@@ -680,9 +669,6 @@ pre.content {
     order:1;
     margin-right: 0;
     margin-left: .125rem;
-  }
-  .logo {
-    font-size: 0 !important;
   }
   #toolbarButton {
     border-radius: 1rem;
