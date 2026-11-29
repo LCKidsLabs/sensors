@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {startServer, launch, openEditor, waitForEditor, repoRoot} from './harness.mjs';
 
 const KNOWN_PAGE_ERRORS = [/ADAPTIVE_THRESH_GAUSSIAN_C/]; // upstream jsCv, not ours
@@ -303,6 +304,7 @@ test('every deck picture exists', async (b, base) => {
 // ---------------------------------------------------------------------------
 // Editor polish: brand lockup (Spec A) and tutorials pop-out (Spec B).
 
+const PORTAL_REPO_LOGO_DIR = path.resolve(repoRoot, '..', 'arrowcircuits.com', 'x');
 const PORTAL_LOGO = path.resolve(repoRoot, '..', 'arrowcircuits.com', 'src', 'ArrowCircuits.Web', 'wwwroot', 'images', 'logo.svg');
 
 test('brand lockup: icon and text on one line at 1280 and 721; text hidden, icon and named link kept at 720 and 360', async (b, base) => {
@@ -347,9 +349,11 @@ test('brand lockup: colour, bar, home link, title, icon equals the portal logo, 
   assert.equal(await page.locator('#arc_brand').evaluate((a) => a.href), base + '/');
   assert.deepEqual(foreign, []);
   const mine = createHash('sha256').update(fs.readFileSync(path.join(repoRoot, 'ui', 'media', 'arc-icon.svg'))).digest('hex');
+  assert.equal(mine, 'e16886a016a06e97159ca1235722ca2b6691660a9fe92a080bab7137819d1640', 'icon bytes (LF) are unchanged');
   if (fs.existsSync(PORTAL_LOGO)) {
-    assert.equal(mine, createHash('sha256').update(fs.readFileSync(PORTAL_LOGO)).digest('hex'));
-  } else console.log('      (portal logo.svg not found next to this clone; hash check skipped)');
+    const blob = execFileSync('git', ['-C', path.dirname(PORTAL_REPO_LOGO_DIR), 'cat-file', 'blob', 'HEAD:src/ArrowCircuits.Web/wwwroot/images/logo.svg']);
+    assert.equal(mine, createHash('sha256').update(blob).digest('hex'));
+  } else console.log('      (portal repo not found next to this clone; blob check skipped)');
   await context.close();
 });
 
@@ -447,6 +451,16 @@ async function standalone (b, base, query, o = {}) {
   await page.goto(base + '/ui/tutorial.html' + query);
   return {context, page, errors, requested};
 }
+
+test('standalone page: lockup text visible at 520 and 401, icon only at 390', async (b, base) => {
+  for (const [w, shown] of [[520, true], [401, true], [390, false]]) {
+    const {context, page} = await standalone(b, base, '?deck=getStarted&step=1&lang=en', {viewport: {width: w, height: 760}});
+    const t = await page.locator('#arc_brand .arc-brand-text').boundingBox();
+    if (shown) assert.ok(t.width > 40 && t.height > 10, 'text visible at ' + w);
+    else assert.ok(t.width <= 1 && t.height <= 1, 'text hidden at ' + w);
+    await context.close();
+  }
+});
 
 test('standalone page: works with no editor, reload keeps deck, step and language', async (b, base) => {
   const {context, page, errors, requested} = await standalone(b, base, '?deck=getStarted&step=3&lang=es');

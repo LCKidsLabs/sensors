@@ -61,7 +61,7 @@
     $('tut-nav').hidden = true;
     var main = $('tut-main');
     main.textContent = '';
-    main.appendChild (el ('p', 'tut-text', ui ('pickerIntro')));
+    main.appendChild (el ('p', 'tut-text', ui ('pagePickerIntro')));
     var ul = el ('ul', 'tut-picker');
     DATA.decks.forEach (function (d) {
       var li = el ('li');
@@ -110,6 +110,7 @@
     $('tut-prev').textContent = ui ('prev');
     $('tut-next').textContent = ui ('next');
     $('tut-print').textContent = ui ('print');
+    $('tut-nav').setAttribute ('aria-label', ui ('stepsNav'));
     $('tut-prev').disabled = step === 0;
     $('tut-next').disabled = step === n - 1;
     syncUrl ();
